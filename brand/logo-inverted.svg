@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Mirror Wallet">
+  <!--
+    For dark backgrounds. The standard mark is a black square, which loses its
+    silhouette entirely on black; this swaps the two values so the outer shape
+    stays readable.
+  -->
+  <rect x="16" y="16" width="224" height="224" rx="36" fill="#fff"/>
+  <rect x="120" y="48" width="104" height="160" rx="20" fill="#000"/>
+  <rect
+    x="139"
+    y="67"
+    width="66"
+    height="122"
+    rx="12"
+    fill="none"
+    stroke="#fff"
+    stroke-width="9"
+    stroke-dasharray="18 18"
+    stroke-linecap="butt"
+  />
+</svg>

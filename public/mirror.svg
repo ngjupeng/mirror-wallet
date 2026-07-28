@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Mirror Wallet">
+  <!--
+    Favicon build: the dashes in brand/logo.svg collapse into grey mush below
+    ~32px, so this one states the same idea with a solid outline instead.
+    Solid half, hollow half: one value, two places.
+  -->
+  <rect x="2" y="2" width="28" height="28" rx="4.5" fill="#000"/>
+  <rect x="15" y="6" width="13" height="20" rx="2.5" fill="#fff"/>
+  <rect
+    x="17.4"
+    y="8.4"
+    width="8.2"
+    height="15.2"
+    rx="1.4"
+    fill="none"
+    stroke="#000"
+    stroke-width="1.8"
+  />
+</svg>

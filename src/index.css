@@ -1,0 +1,125 @@
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-white text-black;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  ::selection {
+    @apply bg-black text-white;
+  }
+}
+
+@layer components {
+  /* Hairline black box, square corners. The whole visual system is this. */
+  .box {
+    @apply border border-black bg-white;
+  }
+
+  .box-head {
+    @apply flex items-baseline justify-between border-b border-black px-4 py-3;
+  }
+
+  .row {
+    @apply border-b border-neutral-200 px-4 py-3 last:border-b-0;
+  }
+
+  .label {
+    @apply text-[11px] text-neutral-500;
+  }
+
+  .field {
+    @apply w-full border border-neutral-300 bg-white px-3 py-2 text-[13px] text-black outline-none transition-colors placeholder:text-neutral-400 focus:border-black;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center border px-4 py-2 text-[13px] transition-colors disabled:cursor-not-allowed disabled:opacity-30;
+  }
+
+  .btn-primary {
+    @apply btn border-black bg-black text-white hover:bg-neutral-800;
+  }
+
+  .btn-ghost {
+    @apply btn border-black bg-white text-black hover:bg-neutral-100;
+  }
+
+  .tag {
+    @apply border border-neutral-300 px-2 py-1 text-[11px] text-neutral-600;
+  }
+}
+
+/* The routing channel. Horizontal on mobile, vertical on desktop. */
+.route-track {
+  background-image: repeating-linear-gradient(
+    var(--route-angle, 90deg),
+    #000 0 3px,
+    transparent 3px 8px
+  );
+  background-size: 8px 8px;
+  animation: route-march 0.7s linear infinite;
+}
+
+@media (min-width: 1024px) {
+  .route-track {
+    --route-angle: 180deg;
+  }
+}
+
+.route-forward {
+  animation-direction: normal;
+}
+
+.route-reverse {
+  animation-direction: reverse;
+}
+
+.route-still {
+  animation: none;
+  opacity: 0.25;
+}
+
+.route-failed {
+  background-image: repeating-linear-gradient(
+    var(--route-angle, 90deg),
+    #dc2626 0 3px,
+    transparent 3px 8px
+  );
+  animation: none;
+}
+
+@keyframes route-march {
+  to {
+    background-position: 8px 8px;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.blink {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-track,
+  .blink {
+    animation: none;
+  }
+}
